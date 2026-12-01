@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrada{% endblock %}
+{% block contenido %}
+<h1 id="error-404">404 - Tarea no encontrada</h1>
+<p><a href="{{ url_for('tareas') }}">Volver a la lista</a></p>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<h1 id="titulo-pagina">Iniciar sesión</h1>
+{% if error %}<div id="mensaje-error" class="error">{{ error }}</div>{% endif %}
+<form method="post" novalidate>
+  <label for="usuario">Usuario</label>
+  <input type="text" id="usuario" name="usuario" autocomplete="off">
+  <label for="clave">Contraseña</label>
+  <input type="password" id="clave" name="clave" autocomplete="off">
+  <button type="submit" id="btn-login">Entrar</button>
+</form>
+{% endblock %}

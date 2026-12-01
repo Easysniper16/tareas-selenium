@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Editar tarea{% endblock %}
+{% block contenido %}
+<h1 id="titulo-pagina">Editar tarea</h1>
+{% if error %}<div id="mensaje-error" class="error">{{ error }}</div>{% endif %}
+<form method="post" novalidate>
+  <label for="titulo">Título</label>
+  <input type="text" id="titulo" name="titulo" value="{{ titulo }}">
+  <label for="descripcion">Descripción</label>
+  <input type="text" id="descripcion" name="descripcion" value="{{ descripcion }}">
+  <button type="submit" id="btn-guardar">Guardar cambios</button>
+  <a class="boton" id="btn-cancelar" href="{{ url_for('tareas') }}">Cancelar</a>
+</form>
+{% endblock %}

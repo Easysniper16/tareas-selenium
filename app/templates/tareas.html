@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Mis tareas{% endblock %}
+{% block contenido %}
+<div class="barra">
+  <h1 id="titulo-pagina">Mis tareas</h1>
+  <form method="post" action="{{ url_for('logout') }}"><button type="submit" id="btn-logout">Cerrar sesión</button></form>
+</div>
+
+{% with mensajes = get_flashed_messages() %}
+  {% for m in mensajes %}<div id="mensaje-exito" class="exito">{{ m }}</div>{% endfor %}
+{% endwith %}
+{% if error %}<div id="mensaje-error" class="error">{{ error }}</div>{% endif %}
+
+<h2>Nueva tarea</h2>
+<form method="post" action="{{ url_for('tareas') }}" novalidate>
+  <label for="titulo">Título</label>
+  <input type="text" id="titulo" name="titulo" value="{{ titulo }}">
+  <label for="descripcion">Descripción (opcional)</label>
+  <input type="text" id="descripcion" name="descripcion" value="{{ descripcion }}">
+  <button type="submit" id="btn-agregar">Agregar tarea</button>
+</form>
+
+<h2>Lista</h2>
+<form method="get" action="{{ url_for('tareas') }}">
+  <input type="text" id="buscar" name="q" value="{{ q }}" placeholder="Buscar tareas">
+  <button type="submit" id="btn-buscar">Buscar</button>
+</form>
+
+{% if tareas %}
+<table id="tabla-tareas">
+  <thead><tr><th>Título</th><th>Descripción</th><th>Acciones</th></tr></thead>
+  <tbody>
+  {% for t in tareas %}
+    <tr class="tarea" data-id="{{ t['id'] }}">
+      <td class="titulo">{{ t['titulo'] }}</td>
+      <td class="descripcion">{{ t['descripcion'] }}</td>
+      <td>
+        <a class="boton btn-editar" href="{{ url_for('editar', tarea_id=t['id']) }}">Editar</a>
+        <form class="en-linea" method="post" action="{{ url_for('eliminar', tarea_id=t['id']) }}">
+          <button type="submit" class="peligro btn-eliminar" onclick="return confirm('¿Eliminar esta tarea?')">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p id="sin-resultados">No hay tareas para mostrar.</p>
+{% endif %}
+{% endblock %}
